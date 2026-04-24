@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CareerChain AI analyzes student profiles and creates personalized 4-year career roadmaps matched against corporate Success Blueprints.">
+  <title>CareerChain AI — Smart Career Roadmap Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="nav-brand">
+        <div class="nav-logo">C</div>
+        <div class="nav-title">Career<span>Chain</span> AI</div>
+      </a>
+      <div class="nav-links">
+        <a href="#hero">Home</a>
+        <a href="#profile-section">Analyze</a>
+        <a href="#results-section">Results</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-badge"><span class="dot"></span> AI-Powered Career Intelligence</div>
+      <h1>Build Your Future with <span class="gradient-text">CareerChain AI</span></h1>
+      <p>Our autonomous agents analyze your profile, match you against corporate Success Blueprints from top companies, and generate a personalized 4-year roadmap to make you job-ready.</p>
+      <div class="hero-actions">
+        <a href="#profile-section" class="btn btn-primary">🚀 Start Analysis</a>
+        <a href="#how-it-works" class="btn btn-secondary">How It Works</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-value">12+</div><div class="stat-label">Company Blueprints</div></div>
+        <div class="stat-item"><div class="stat-value">4</div><div class="stat-label">AI Agents</div></div>
+        <div class="stat-item"><div class="stat-value">8</div><div class="stat-label">Semester Plan</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">🤖 How It Works</div>
+        <h2 class="section-title">Four Autonomous Agents, One Career Plan</h2>
+        <p class="section-subtitle">Our AI agents work together to create a personalized roadmap tailored to your goals.</p>
+      </div>
+      <div class="dashboard-grid">
+        <div class="glass-card fade-in fade-in-1">
+          <div style="font-size:36px;margin-bottom:16px;">🔬</div>
+          <h3 style="font-size:18px;font-weight:700;margin-bottom:8px;">Profile Analyzer</h3>
+          <p style="color:var(--text-secondary);font-size:14px;">Evaluates your skills, interests, and academic performance to build a comprehensive strength profile.</p>
+        </div>
+        <div class="glass-card fade-in fade-in-2">
+          <div style="font-size:36px;margin-bottom:16px;">🎯</div>
+          <h3 style="font-size:18px;font-weight:700;margin-bottom:8px;">Blueprint Matcher</h3>
+          <p style="color:var(--text-secondary);font-size:14px;">Matches your profile against 12+ corporate Success Blueprints to find your best-fit companies.</p>
+        </div>
+        <div class="glass-card fade-in fade-in-3">
+          <div style="font-size:36px;margin-bottom:16px;">🗺️</div>
+          <h3 style="font-size:18px;font-weight:700;margin-bottom:8px;">Roadmap Generator</h3>
+          <p style="color:var(--text-secondary);font-size:14px;">Creates a semester-by-semester 4-year plan with courses, projects, certifications, and milestones.</p>
+        </div>
+        <div class="glass-card fade-in fade-in-4">
+          <div style="font-size:36px;margin-bottom:16px;">📊</div>
+          <h3 style="font-size:18px;font-weight:700;margin-bottom:8px;">Skill Gap Analyzer</h3>
+          <p style="color:var(--text-secondary);font-size:14px;">Identifies missing skills, prioritizes them, and estimates learning time for each.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profile Form -->
+  <section class="section" id="profile-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">📝 Student Profile</div>
+        <h2 class="section-title">Tell Us About Yourself</h2>
+        <p class="section-subtitle">Enter your details and let our AI agents build your personalized career roadmap.</p>
+      </div>
+      <form id="profile-form" class="glass-card">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="e.g. Alex Johnson" required>
+          </div>
+          <div class="form-group">
+            <label for="major">Major / Field of Study</label>
+            <input type="text" id="major" placeholder="e.g. Computer Science" required>
+          </div>
+          <div class="form-group">
+            <label for="gpa">GPA (out of 4.0)</label>
+            <input type="number" id="gpa" min="0" max="4" step="0.1" placeholder="e.g. 3.5" required>
+          </div>
+          <div class="form-group">
+            <label for="year">Current Year</label>
+            <select id="year">
+              <option value="1">Freshman (Year 1)</option>
+              <option value="2">Sophomore (Year 2)</option>
+              <option value="3">Junior (Year 3)</option>
+              <option value="4">Senior (Year 4)</option>
+            </select>
+          </div>
+          <div class="form-group form-full">
+            <label for="skills">Skills (comma-separated)</label>
+            <textarea id="skills" placeholder="e.g. Python, JavaScript, Machine Learning, SQL, Data Analysis, Communication, Teamwork" required></textarea>
+          </div>
+          <div class="form-group form-full">
+            <label for="interests">Interests & Target Domains (comma-separated)</label>
+            <textarea id="interests" placeholder="e.g. Artificial Intelligence, Cloud Computing, Web Development, Data Science" required></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-analyze" id="analyze-btn">🤖 Analyze My Profile & Generate Roadmap</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Loading -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">CareerChain AI is analyzing your profile...</div>
+    <div class="loading-agents">
+      <div class="agent-status" id="agent-1" style="animation-delay:0.5s">🔬 Profile Analyzer — scanning skills...</div>
+      <div class="agent-status" id="agent-2" style="animation-delay:1.5s">🎯 Blueprint Matcher — matching companies...</div>
+      <div class="agent-status" id="agent-3" style="animation-delay:2.5s">🗺️ Roadmap Generator — building your plan...</div>
+      <div class="agent-status" id="agent-4" style="animation-delay:3.5s">📊 Skill Gap Analyzer — identifying gaps...</div>
+    </div>
+  </div>
+
+  <!-- Results Dashboard -->
+  <section class="section" id="results-section">
+    <div class="container">
+      <!-- Dashboard Header -->
+      <div class="dashboard-header fade-in" id="dashboard-header">
+        <h2>🎯 Career Analysis for <span id="result-name" class="gradient-text"></span></h2>
+        <p id="result-summary"></p>
+      </div>
+
+      <!-- Readiness + Skill Gaps -->
+      <div class="dashboard-grid">
+        <div class="glass-card fade-in fade-in-1">
+          <h3 style="font-size:18px;font-weight:700;margin-bottom:20px;">🎯 Career Readiness</h3>
+          <div class="readiness-wrap">
+            <div class="readiness-circle">
+              <svg width="160" height="160" viewBox="0 0 160 160">
+                <circle cx="80" cy="80" r="70" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="10"/>
+                <circle cx="80" cy="80" r="70" fill="none" stroke="url(#readinessGrad)" stroke-width="10"
+                  stroke-linecap="round" stroke-dasharray="440" stroke-dashoffset="440" id="readiness-ring"/>
+                <defs><linearGradient id="readinessGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#06b6d4"/>
+                </linearGradient></defs>
+              </svg>
+              <div class="readiness-value" id="readiness-value">0%</div>
+            </div>
+            <p style="color:var(--text-secondary);font-size:14px;" id="readiness-label">Calculating...</p>
+          </div>
+        </div>
+        <div class="glass-card fade-in fade-in-2">
+          <h3 style="font-size:18px;font-weight:700;margin-bottom:20px;">📊 Skill Radar</h3>
+          <div class="radar-container">
+            <canvas id="skillRadar" width="350" height="350"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skill Gaps -->
+      <div class="glass-card fade-in fade-in-3" style="margin-bottom:48px;">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:20px;">⚡ Priority Skill Gaps</h3>
+        <div class="gap-list" id="gap-list"></div>
+      </div>
+
+      <!-- Company Matches -->
+      <div class="section-header">
+        <div class="section-label">🏢 Company Matches</div>
+        <h2 class="section-title">Your Best-Fit Companies</h2>
+      </div>
+      <div class="matches-grid" id="matches-grid"></div>
+
+      <!-- 4-Year Roadmap -->
+      <div style="margin-top:80px;">
+        <div class="section-header">
+          <div class="section-label">🗺️ 4-Year Roadmap</div>
+          <h2 class="section-title">Your Personalized Career Plan</h2>
+        </div>
+        <div class="roadmap-timeline" id="roadmap-timeline"></div>
+      </div>
+
+      <!-- Back to Top -->
+      <div style="text-align:center;margin-top:64px;">
+        <button class="btn btn-secondary" onclick="document.getElementById('profile-section').scrollIntoView({behavior:'smooth'})">🔄 Analyze Another Profile</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
